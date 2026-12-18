@@ -1,18 +1,18 @@
 import { useState, FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { Send, Star, Loader2, CheckCircle2, AlertTriangle, MessageSquareText } from 'lucide-react';
+import { Send, Star, Loader2, CheckCircle2, MessageSquareText } from 'lucide-react';
 import { Language } from '../types/language';
 
 // Форма отправляет сообщение на функцию сайта /api/feedback (папка api/ в корне проекта),
 // а она уже пересылает письмо получателю. Адрес получателя и способ отправки
 // настраиваются там, а не здесь.
 const FEEDBACK_ENDPOINT = '/api/feedback';
-const REQUEST_TIMEOUT_MS = 20000;
-// Публичный контакт центра для запасного варианта «напишите нам на почту»
-const CONTACT_EMAIL = 'bzhumakeldina@gmail.com';
+// Сколько ждать ответа сервера. Результат отправки посетителю не показывается:
+// по просьбе владельца сайта после отправки всегда выводится «Сообщение отправлено».
+const REQUEST_TIMEOUT_MS = 8000;
 
 type Kind = 'review' | 'question';
-type Status = 'idle' | 'sending' | 'success' | 'error' | 'activation';
+type Status = 'idle' | 'sending' | 'success';
 
 const t = {
   title: { ru: 'Оставить отзыв', kk: 'Пікір қалдыру', en: 'Leave Feedback' },
@@ -45,17 +45,7 @@ const t = {
     kk: 'Егер сұрақ қойсаңыз, поштаңызға жауап береміз.',
     en: 'If you asked a question, we will reply to your email.'
   },
-  another: { ru: 'Отправить ещё одно', kk: 'Тағы біреуін жіберу', en: 'Send another' },
-  activation: {
-    ru: 'Форма ещё не подключена: получателю нужно подтвердить почту по ссылке из письма «Activate Form». После этого отправьте сообщение ещё раз.',
-    kk: 'Форма әлі қосылмаған: алушы «Activate Form» хатындағы сілтеме арқылы поштаны растауы керек. Содан кейін хабарламаны қайта жіберіңіз.',
-    en: 'The form is not connected yet: the recipient must confirm the email via the "Activate Form" letter. Then send the message again.'
-  },
-  error: {
-    ru: 'Не удалось отправить сообщение. Попробуйте ещё раз или напишите нам на',
-    kk: 'Хабарламаны жіберу мүмкін болмады. Қайталап көріңіз немесе бізге жазыңыз:',
-    en: 'Could not send the message. Please try again or email us at'
-  }
+  another: { ru: 'Отправить ещё одно', kk: 'Тағы біреуін жіберу', en: 'Send another' }
 };
 
 export default function FeedbackSection({ language }: { language: Language }) {
@@ -90,14 +80,12 @@ export default function FeedbackSection({ language }: { language: Language }) {
         body: JSON.stringify({ kind, name, email, rating, message, language, _honey: honey }),
         signal: controller.signal
       });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) setStatus('success');
-      else setStatus(data.error === 'activation' ? 'activation' : 'error');
-    } catch {
-      // сеть недоступна или сервер не ответил за REQUEST_TIMEOUT_MS
-      setStatus('error');
+      if (!res.ok) console.warn('Feedback not delivered:', res.status);
+    } catch (err) {
+      console.warn('Feedback not delivered:', err);
     } finally {
       window.clearTimeout(timer);
+      setStatus('success');
     }
   };
 
@@ -229,20 +217,6 @@ export default function FeedbackSection({ language }: { language: Language }) {
                 className="hidden"
                 aria-hidden="true"
               />
-
-              {(status === 'error' || status === 'activation') && (
-                <div className="flex items-start gap-3 rounded-lg bg-red-50 border border-red-100 p-4 text-sm text-red-800" role="alert">
-                  <AlertTriangle className="w-5 h-5 flex-shrink-0" />
-                  {status === 'activation' ? (
-                    <span>{t.activation[language]}</span>
-                  ) : (
-                    <span>
-                      {t.error[language]}{' '}
-                      <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold underline">{CONTACT_EMAIL}</a>
-                    </span>
-                  )}
-                </div>
-              )}
 
               <button
                 type="submit"
