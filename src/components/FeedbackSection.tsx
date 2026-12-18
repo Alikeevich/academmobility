@@ -3,14 +3,16 @@ import { motion } from 'framer-motion';
 import { Send, Star, Loader2, CheckCircle2, AlertTriangle, MessageSquareText } from 'lucide-react';
 import { Language } from '../types/language';
 
-// Куда приходят отзывы. Письма отправляет сервис FormSubmit (formsubmit.co).
-// Первое отправленное сообщение придёт как письмо «Activate Form»:
-// его нужно один раз подтвердить, после этого все отзывы приходят на почту.
-const FEEDBACK_EMAIL = 'bzhumakeldina@gmail.com';
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${FEEDBACK_EMAIL}`;
+// Форма отправляет сообщение на функцию сайта /api/feedback (папка api/ в корне проекта),
+// а она уже пересылает письмо получателю. Адрес получателя и способ отправки
+// настраиваются там, а не здесь.
+const FEEDBACK_ENDPOINT = '/api/feedback';
+const REQUEST_TIMEOUT_MS = 20000;
+// Публичный контакт центра для запасного варианта «напишите нам на почту»
+const CONTACT_EMAIL = 'bzhumakeldina@gmail.com';
 
 type Kind = 'review' | 'question';
-type Status = 'idle' | 'sending' | 'success' | 'error';
+type Status = 'idle' | 'sending' | 'success' | 'error' | 'activation';
 
 const t = {
   title: { ru: 'Оставить отзыв', kk: 'Пікір қалдыру', en: 'Leave Feedback' },
@@ -44,6 +46,11 @@ const t = {
     en: 'If you asked a question, we will reply to your email.'
   },
   another: { ru: 'Отправить ещё одно', kk: 'Тағы біреуін жіберу', en: 'Send another' },
+  activation: {
+    ru: 'Форма ещё не подключена: получателю нужно подтвердить почту по ссылке из письма «Activate Form». После этого отправьте сообщение ещё раз.',
+    kk: 'Форма әлі қосылмаған: алушы «Activate Form» хатындағы сілтеме арқылы поштаны растауы керек. Содан кейін хабарламаны қайта жіберіңіз.',
+    en: 'The form is not connected yet: the recipient must confirm the email via the "Activate Form" letter. Then send the message again.'
+  },
   error: {
     ru: 'Не удалось отправить сообщение. Попробуйте ещё раз или напишите нам на',
     kk: 'Хабарламаны жіберу мүмкін болмады. Қайталап көріңіз немесе бізге жазыңыз:',
@@ -74,31 +81,23 @@ export default function FeedbackSection({ language }: { language: Language }) {
     if (status === 'sending') return;
     setStatus('sending');
 
-    const isReview = kind === 'review';
-    const payload: Record<string, string> = {
-      _subject: isReview ? `Новый отзыв с сайта InterGlobal от ${name}` : `Новый вопрос с сайта InterGlobal от ${name}`,
-      _template: 'table',
-      _captcha: 'false',
-      _honey: honey,
-      'Тип': isReview ? 'Отзыв' : 'Вопрос',
-      'Имя': name,
-      email,
-      'Сообщение': message,
-      'Язык сайта': language.toUpperCase()
-    };
-    if (isReview && rating > 0) payload['Оценка'] = `${rating} из 5`;
-
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
     try {
-      const res = await fetch(FORM_ENDPOINT, {
+      const res = await fetch(FEEDBACK_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({ kind, name, email, rating, message, language, _honey: honey }),
+        signal: controller.signal
       });
       const data = await res.json().catch(() => ({}));
-      const ok = res.ok && (data.success === true || data.success === 'true');
-      setStatus(ok ? 'success' : 'error');
+      if (res.ok && data.ok) setStatus('success');
+      else setStatus(data.error === 'activation' ? 'activation' : 'error');
     } catch {
+      // сеть недоступна или сервер не ответил за REQUEST_TIMEOUT_MS
       setStatus('error');
+    } finally {
+      window.clearTimeout(timer);
     }
   };
 
@@ -231,13 +230,17 @@ export default function FeedbackSection({ language }: { language: Language }) {
                 aria-hidden="true"
               />
 
-              {status === 'error' && (
+              {(status === 'error' || status === 'activation') && (
                 <div className="flex items-start gap-3 rounded-lg bg-red-50 border border-red-100 p-4 text-sm text-red-800" role="alert">
                   <AlertTriangle className="w-5 h-5 flex-shrink-0" />
-                  <span>
-                    {t.error[language]}{' '}
-                    <a href={`mailto:${FEEDBACK_EMAIL}`} className="font-bold underline">{FEEDBACK_EMAIL}</a>
-                  </span>
+                  {status === 'activation' ? (
+                    <span>{t.activation[language]}</span>
+                  ) : (
+                    <span>
+                      {t.error[language]}{' '}
+                      <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold underline">{CONTACT_EMAIL}</a>
+                    </span>
+                  )}
                 </div>
               )}
 
