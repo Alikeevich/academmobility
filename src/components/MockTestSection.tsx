@@ -1,14 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { Clock, CheckCircle2, Play, Pause, Headphones, BookOpen, PenTool, Loader2 } from 'lucide-react';
-import { LISTENING_DATA, READING_DATA } from '../data/ieltsData';
-import ListeningPart from './test-sections/ListeningPart';
+import { Clock, CheckCircle2, BookOpen, PenTool, Loader2 } from 'lucide-react';
+import { READING_DATA } from '../data/ieltsData';
 import ReadingPart from './test-sections/ReadingPart';
 import WritingPart from './test-sections/WritingPart';
 import { stripEmoji } from '../utils/stripEmoji';
 
-type SectionType = 'menu' | 'listening' | 'reading' | 'writing' | 'results';
+type SectionType = 'menu' | 'reading' | 'writing' | 'results';
 
 export default function MockTestSection() {
   const [activeSection, setActiveSection] = useState<SectionType>('menu');
@@ -16,9 +15,6 @@ export default function MockTestSection() {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [writingText, setWritingText] = useState("");
   
-  // Audio state
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [audioProgress, setAudioProgress] = useState(0);
 
   // Grading State
   const [isGrading, setIsGrading] = useState(false);
@@ -30,13 +26,12 @@ export default function MockTestSection() {
     if (activeSection !== 'menu' && activeSection !== 'results' && timeLeft > 0) {
       timer = window.setInterval(() => {
         setTimeLeft((prev) => prev - 1);
-        if (activeSection === 'listening' && isPlaying && audioProgress < 100) setAudioProgress(prev => prev + 0.5);
       }, 1000);
     } else if (timeLeft === 0 && activeSection !== 'menu' && activeSection !== 'results') {
       finishSection();
     }
     return () => clearInterval(timer);
-  }, [activeSection, timeLeft, isPlaying, audioProgress]);
+  }, [activeSection, timeLeft]);
 
   // AUTO-GRADING TRIGGER
   useEffect(() => {
@@ -53,10 +48,9 @@ export default function MockTestSection() {
 
   // --- NAVIGATION LOGIC ---
 
-  const startSection = (section: 'listening' | 'reading' | 'writing') => {
+  const startSection = (section: 'reading' | 'writing') => {
     setActiveSection(section);
     let duration = 0;
-    if (section === 'listening') duration = LISTENING_DATA.duration;
     if (section === 'reading') duration = READING_DATA.duration;
     if (section === 'writing') duration = 3600;
 
@@ -64,13 +58,10 @@ export default function MockTestSection() {
     setAnswers({});
     setWritingText("");
     setAiFeedback(null);
-    setAudioProgress(0);
-    setIsPlaying(section === 'listening');
   };
 
   const finishSection = () => {
     setActiveSection('results');
-    setIsPlaying(false);
   };
 
   const handleReturnToMenu = () => {
@@ -111,7 +102,6 @@ export default function MockTestSection() {
   // --- SCORING ---
   const calculateScores = () => {
     let rScore = 0;
-    let lScore = 0;
     
     // Reading
     READING_DATA.passages.forEach(p => {
@@ -127,18 +117,9 @@ export default function MockTestSection() {
       });
     });
 
-    // Listening
-    LISTENING_DATA.questions.forEach(q => {
-      const userAnswer = (answers[`l-${q.id}`] || '').trim().toLowerCase();
-      const correctAnswer = q.correct.trim().toLowerCase();
-      
-      if (userAnswer === correctAnswer) lScore++;
-    });
-
     const rTotal = READING_DATA.passages.reduce((acc, p) => acc + p.questions.length, 0);
-    const lTotal = LISTENING_DATA.questions.length;
 
-    return { rScore, rTotal, lScore, lTotal };
+    return { rScore, rTotal };
   };
 
   // --- RENDERS ---
@@ -151,16 +132,9 @@ export default function MockTestSection() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-serif font-bold text-gray-900 mb-4">IELTS Mock Test Center</h2>
-            <p className="text-gray-600">Official Simulator. Choose a module.</p>
+            <p className="text-gray-600">Practice simulator. Choose a module.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Listening */}
-            <motion.div whileHover={{ y: -5 }} className="bg-white p-8 rounded-xl shadow-lg border-t-4 border-blue-500 flex flex-col items-center text-center">
-              <Headphones className="w-12 h-12 text-blue-600 mb-4" />
-              <h3 className="text-xl font-bold mb-2">Listening</h3>
-              <p className="text-sm text-gray-500 mb-6">30 mins • 4 Parts</p>
-              <button onClick={() => startSection('listening')} className="w-full py-2 border-2 border-blue-500 text-blue-600 font-bold rounded hover:bg-blue-50">Start</button>
-            </motion.div>
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {/* Reading */}
             <motion.div whileHover={{ y: -5 }} className="bg-white p-8 rounded-xl shadow-lg border-t-4 border-uni-primary flex flex-col items-center text-center">
               <BookOpen className="w-12 h-12 text-uni-primary mb-4" />
@@ -183,9 +157,8 @@ export default function MockTestSection() {
 
   // 2. RESULTS
   if (activeSection === 'results') {
-    const { rScore, rTotal, lScore, lTotal } = calculateScores();
+    const { rScore, rTotal } = calculateScores();
     const hasReading = Object.keys(answers).some(k => k.startsWith('r-')) || rScore > 0;
-    const hasListening = Object.keys(answers).some(k => k.startsWith('l-')) || lScore > 0;
 
     return (
       <section className="py-24 bg-uni-gray min-h-screen flex items-center justify-center">
@@ -194,18 +167,12 @@ export default function MockTestSection() {
           
           <div className="space-y-6">
             {/* ИСПРАВЛЕНИЕ ЦЕНТРОВКИ: Используем flex justify-center вместо grid */}
-            {(hasReading || hasListening) ? (
+            {hasReading ? (
               <div className="flex flex-wrap justify-center gap-6">
                 {hasReading && (
                   <div className="bg-red-50 p-6 rounded text-center border border-red-100 min-w-[200px] flex-1 max-w-[300px]">
                     <h3 className="font-bold text-uni-primary mb-2">Reading</h3>
                     <p className="text-5xl font-serif font-bold text-gray-900">{rScore} <span className="text-lg text-gray-400 font-sans">/ {rTotal}</span></p>
-                  </div>
-                )}
-                {hasListening && (
-                  <div className="bg-blue-50 p-6 rounded text-center border border-blue-100 min-w-[200px] flex-1 max-w-[300px]">
-                    <h3 className="font-bold text-blue-600 mb-2">Listening</h3>
-                    <p className="text-5xl font-serif font-bold text-gray-900">{lScore} <span className="text-lg text-gray-400 font-sans">/ {lTotal}</span></p>
                   </div>
                 )}
               </div>
@@ -253,23 +220,15 @@ export default function MockTestSection() {
       <div className="bg-white h-16 border-b border-gray-300 flex items-center justify-between px-6 flex-shrink-0">
         <div className="font-bold text-xl flex items-center gap-2">
           {activeSection === 'reading' && <BookOpen className="w-5 h-5"/>}
-          {activeSection === 'listening' && <Headphones className="w-5 h-5"/>}
           {activeSection === 'writing' && <PenTool className="w-5 h-5"/>}
           IELTS {activeSection.charAt(0).toUpperCase() + activeSection.slice(1)}
         </div>
-        {activeSection === 'listening' && (
-          <div className="flex items-center gap-4 bg-gray-50 px-4 py-1 rounded-full border border-gray-200">
-             <button onClick={() => setIsPlaying(!isPlaying)} className="bg-blue-600 text-white p-1 rounded-full">{isPlaying ? <Pause size={16}/> : <Play size={16}/>}</button>
-             <div className="w-32 h-2 bg-gray-300 rounded-full"><div className="h-full bg-blue-500 transition-all duration-1000" style={{width: `${audioProgress}%`}}/></div>
-          </div>
-        )}
         <div className={`font-mono font-bold text-xl flex items-center gap-2 ${timeLeft < 300 ? 'text-red-600 animate-pulse' : 'text-uni-primary'}`}>
           <Clock className="w-5 h-5" /> {formatTime(timeLeft)}
         </div>
       </div>
 
       {/* Main Content */}
-      {activeSection === 'listening' && <ListeningPart answers={answers} setAnswers={setAnswers} />}
       {activeSection === 'reading' && <ReadingPart answers={answers} setAnswers={setAnswers} />}
       {activeSection === 'writing' && <WritingPart writingText={writingText} setWritingText={setWritingText} />}
 

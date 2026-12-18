@@ -1,17 +1,5 @@
 // src/data/ieltsData.ts
 
-export const LISTENING_DATA = {
-  title: "Part 1: University Accommodation Enquiry",
-  duration: 1800, // 30 min
-  audioLength: 300,
-  questions: [
-    { id: 1, type: 'gap_fill', question: "Student Name: Sarah ______", correct: "Parker" },
-    { id: 2, type: 'multiple_choice', question: "Preferred location:", options: ["A. City center", "B. On campus", "C. Sports complex"], correct: "B" },
-    { id: 3, type: 'gap_fill', question: "Max monthly budget: $______", correct: "600" },
-    { id: 4, type: 'multiple_choice', question: "Dietary requirement:", options: ["A. Vegetarian", "B. Gluten-free", "C. None"], correct: "A" }
-  ]
-};
-
 export const WRITING_DATA = {
   title: "Writing Task 2: Academic Essay",
   duration: 3600, // 60 min
