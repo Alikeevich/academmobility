@@ -1,4 +1,3 @@
-import { Language } from '../types/language';
 
 // --- 1. ТЕСТ МОТИВАЦИИ (РЕАН) ---
 export const MOTIVATION_TEST = {

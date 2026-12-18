@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ExternalLink, MousePointerClick, FileText } from 'lucide-react';
+import { ExternalLink, MousePointerClick } from 'lucide-react';
 import { Language } from '../types/language';
 
 export default function QuickAccess({ language }: { language: Language }) {

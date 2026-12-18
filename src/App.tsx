@@ -33,7 +33,7 @@ function App() {
         />
         <RequirementsSection language={language} />
         <ProgramsSection language={language} />
-        <MockTestSection language={language} />
+        <MockTestSection />
         
         {/* ВОТ ЗДЕСЬ БЫЛА ОШИБКА. ТЕПЕРЬ ЯЗЫК ПЕРЕДАЕТСЯ: */}
         <PsychologySection language={language} />

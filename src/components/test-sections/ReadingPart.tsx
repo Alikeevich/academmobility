@@ -52,7 +52,7 @@ export default function ReadingPart({ answers, setAnswers }: ReadingPartProps) {
               exit={{ opacity: 0, x: -20 }}
               className="space-y-6 max-w-xl mx-auto"
             >
-              {currentPassage.questions.map((q, i) => (
+              {currentPassage.questions.map((q) => (
                 <div key={q.id} className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
                   <div className="flex justify-between mb-3">
                      <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">Question {q.id}</span>

@@ -12,7 +12,7 @@ export default function Hero({ language }: { language: Language }) {
   ];
 
   return (
-    <section className="relative h-screen min-h-[600px] flex flex-col justify-center bg-uni-secondary overflow-hidden">
+    <section className="relative min-h-screen flex flex-col bg-uni-secondary overflow-hidden">
       
       {/* --- BACKGROUND --- */}
       <div className="absolute inset-0 z-0">
@@ -28,7 +28,8 @@ export default function Hero({ language }: { language: Language }) {
       </div>
 
       {/* --- CONTENT --- */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full flex flex-col items-end mt-0 md:-mt-10">
+      {/* pt-* оставляет место под фиксированную шапку (≈73px на мобильных, ≈109px на десктопе) */}
+      <div className="relative z-10 flex-1 max-w-7xl mx-auto px-6 w-full flex flex-col items-end justify-center pt-24 md:pt-28 pb-10 md:pb-8">
         <motion.div
           initial={{ opacity: 0, x: 100 }}
           animate={{ opacity: 1, x: 0 }}
@@ -46,18 +47,18 @@ export default function Hero({ language }: { language: Language }) {
           <div className="
             bg-gradient-to-l from-uni-secondary/95 via-uni-secondary/70 to-transparent 
             backdrop-blur-sm 
-            p-8 md:p-16 
+            p-6 md:px-16 md:py-12 
             rounded-l-[3rem] 
             text-right
           ">
             
             {/* Контейнер для текста, чтобы он не улетал слишком далеко вправо на огромных экранах */}
-            <div className="pr-6 md:pr-12">
+            <div className="pr-2 md:pr-12">
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-6 leading-tight tracking-tight drop-shadow-xl">
                 {translations.title[language]}
               </h1>
               
-              <p className="text-lg md:text-xl text-gray-200 font-light mb-10 leading-relaxed pl-12 ml-auto border-r-4 border-uni-primary pr-6">
+              <p className="text-lg md:text-xl text-gray-200 font-light mb-10 leading-relaxed md:pl-12 ml-auto border-r-4 border-uni-primary pr-4 md:pr-6">
                 {translations.subtitle[language]}
               </p>
               
@@ -87,9 +88,9 @@ export default function Hero({ language }: { language: Language }) {
       </div>
 
       {/* --- STATS BAR --- */}
-      <div className="absolute bottom-0 left-0 right-0 z-20 border-t border-white/10 bg-uni-secondary/90 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 py-6">
-          <div className="grid grid-cols-3 gap-8 md:gap-16">
+      <div className="relative z-20 border-t border-white/10 bg-uni-secondary/90 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto pl-4 pr-20 md:px-6 py-6">
+          <div className="grid grid-cols-3 gap-2 md:gap-16">
             {stats.map((stat, index) => (
               <motion.div 
                 key={index}

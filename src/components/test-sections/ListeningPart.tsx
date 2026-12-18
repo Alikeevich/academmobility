@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { LISTENING_DATA } from '../../data/ieltsData';
 import { Headphones } from 'lucide-react';
 

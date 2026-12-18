@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { Clock, CheckCircle2, Play, Pause, Headphones, BookOpen, PenTool, Loader2, AlertCircle } from 'lucide-react';
-import { Language } from '../types/language';
+import { Clock, CheckCircle2, Play, Pause, Headphones, BookOpen, PenTool, Loader2 } from 'lucide-react';
 import { LISTENING_DATA, READING_DATA } from '../data/ieltsData';
 import ListeningPart from './test-sections/ListeningPart';
 import ReadingPart from './test-sections/ReadingPart';
@@ -10,7 +9,7 @@ import WritingPart from './test-sections/WritingPart';
 
 type SectionType = 'menu' | 'listening' | 'reading' | 'writing' | 'results';
 
-export default function MockTestSection({ language }: { language: Language }) {
+export default function MockTestSection() {
   const [activeSection, setActiveSection] = useState<SectionType>('menu');
   const [timeLeft, setTimeLeft] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -101,7 +100,7 @@ export default function MockTestSection({ language }: { language: Language }) {
       
       const result = await model.generateContent(prompt);
       setAiFeedback(result.response.text());
-    } catch (error) {
+    } catch {
       setAiFeedback("<p style='color:red'>Assessment service unavailable.</p>");
     } finally {
       setIsGrading(false);
@@ -184,7 +183,6 @@ export default function MockTestSection({ language }: { language: Language }) {
   // 2. RESULTS
   if (activeSection === 'results') {
     const { rScore, rTotal, lScore, lTotal } = calculateScores();
-    const wWords = writingText.trim().split(/\s+/).filter(w => w.length > 0).length;
     const hasReading = Object.keys(answers).some(k => k.startsWith('r-')) || rScore > 0;
     const hasListening = Object.keys(answers).some(k => k.startsWith('l-')) || lScore > 0;
 
