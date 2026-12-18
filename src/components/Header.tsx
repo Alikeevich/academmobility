@@ -24,9 +24,6 @@ export default function Header({ currentLanguage, onLanguageChange }: HeaderProp
             <span className="flex items-center gap-2"><Phone className="w-4 h-4" /> +7 702 528-04-42</span>
             <span className="flex items-center gap-2"><Mail className="w-4 h-4" /> bzhumakeldina@gmail.com</span>
           </div>
-          <div className="opacity-80 hover:opacity-100 transition cursor-pointer">
-            Student Portal
-          </div>
         </div>
       </div>
 

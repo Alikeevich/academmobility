@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Language } from './types/language';
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -16,6 +16,11 @@ import FeedbackSection from './components/FeedbackSection';
 function App() {
   const [language, setLanguage] = useState<Language>('ru');
   const [showTheory, setShowTheory] = useState(false);
+
+  // Язык страницы для браузера, переводчика и экранных дикторов
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   if (showTheory) {
     return <InternationalizationPage onBack={() => setShowTheory(false)} />;
