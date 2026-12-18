@@ -6,6 +6,7 @@ import { LISTENING_DATA, READING_DATA } from '../data/ieltsData';
 import ListeningPart from './test-sections/ListeningPart';
 import ReadingPart from './test-sections/ReadingPart';
 import WritingPart from './test-sections/WritingPart';
+import { stripEmoji } from '../utils/stripEmoji';
 
 type SectionType = 'menu' | 'listening' | 'reading' | 'writing' | 'results';
 
@@ -96,10 +97,10 @@ export default function MockTestSection() {
       const genAI = new GoogleGenerativeAI(apiKey);
       const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
       
-      const prompt = `ACT AS AN OFFICIAL IELTS EXAMINER. Evaluate this Essay: "${writingText}". Give HTML output with Official Band Score and feedback.`;
+      const prompt = `ACT AS AN OFFICIAL IELTS EXAMINER. Evaluate this Essay: "${writingText}". Give HTML output with Official Band Score and feedback. Do not use emoji.`;
       
       const result = await model.generateContent(prompt);
-      setAiFeedback(result.response.text());
+      setAiFeedback(stripEmoji(result.response.text()));
     } catch {
       setAiFeedback("<p style='color:red'>Assessment service unavailable.</p>");
     } finally {

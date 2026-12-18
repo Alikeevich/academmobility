@@ -3,6 +3,7 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 import { MessageCircle, X, Send, Bot, User, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SYSTEM_INSTRUCTION } from '../utils/chatConfig';
+import { stripEmoji } from '../utils/stripEmoji';
 
 // Инициализация Gemini
 const genAI = new GoogleGenerativeAI(import.meta.env.VITE_GOOGLE_API_KEY);
@@ -79,7 +80,7 @@ export default function ChatWidget() {
       // Отправляем сообщение
       const result = await chat.sendMessage(userMessage.text);
       const response = result.response;
-      const text = response.text();
+      const text = stripEmoji(response.text());
 
       // 4. Добавляем ответ ИИ в UI
       const aiMessage: Message = {
