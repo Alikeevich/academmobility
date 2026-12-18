@@ -94,7 +94,7 @@ export const SELF_ESTEEM_TEST = {
     { ru: 'Уступчивость', kk: 'Көнгіштік', en: 'Compliance' },
     { ru: 'Смелость', kk: 'Батылдық', en: 'Courage' },
     { ru: 'Вспыльчивость', kk: 'Қызбалық', en: 'Irascibility' },
-    { ru: 'Настойчивость', kk: 'Тбандылық', en: 'Persistence' },
+    { ru: 'Настойчивость', kk: 'Табандылық', en: 'Persistence' },
     { ru: 'Нервозность', kk: 'Күйгелектік', en: 'Nervousness' },
     { ru: 'Терпеливость', kk: 'Шыдамдылық', en: 'Patience' },
     { ru: 'Увлекаемость', kk: 'Қызыққыштық', en: 'Enthusiasm' },

@@ -59,14 +59,14 @@ export const translations = {
     en: 'Programs and Tests'
   },
   erasmus: {
-    kk: 'Erasmus+ - Еуропалық білім беру бағдарламасы, сабақ беру мен оқуға 3-12 айға дейінгі мерзімге мүмкіндік береді.',
-    ru: 'Erasmus+ - Европейская образовательная программа, предоставляющая возможность обучения и преподавания на срок от 3 до 12 месяцев.',
-    en: 'Erasmus+ - European educational program providing opportunities for study and teaching for 3 to 12 months.'
+    kk: 'Erasmus+ — Еуропалық одақтың білім беру бағдарламасы: студенттер еуропалық ЖОО-да 2 айдан 12 айға дейін (семестр немесе оқу жылы) оқиды, қызметкерлердің сабақ беруі мен тағылымдамасы — 5 күннен 60 күнге дейін.',
+    ru: 'Erasmus+ — образовательная программа Европейского союза: обучение студентов в европейских вузах от 2 до 12 месяцев (семестр или учебный год), преподавание и стажировки сотрудников — от 5 до 60 дней.',
+    en: 'Erasmus+ — the European Union education programme: study periods at European universities from 2 to 12 months (a semester or an academic year); staff teaching and training from 5 to 60 days.'
   },
   bolashak: {
-    kk: 'Болашақ - Қазақстан Республикасының халықаралық стипендиясы үздік студенттер мен магистранттар үшін.',
-    ru: 'Болашак - Международная стипендия Республики Казахстан для лучших студентов и магистрантов.',
-    en: 'Bolashak - International scholarship of the Republic of Kazakhstan for the best students and undergraduates.'
+    kk: '«Болашақ» — шетелде оқуға арналған Қазақстан Республикасының халықаралық стипендиясы: магистратура, докторантура, резидентура және тағылымдамалар, 2025 жылдан бастап қайтадан бакалавриат та.',
+    ru: '«Болашақ» — международная стипендия Республики Казахстан для обучения за рубежом: магистратура, докторантура, резидентура и стажировки, с 2025 года снова и бакалавриат.',
+    en: 'Bolashak — the international scholarship of the Republic of Kazakhstan for study abroad: master\'s, doctoral and residency programmes and internships; since 2025, bachelor\'s degrees again.'
   },
   exchange: {
     kk: 'Әріптес университеттермен студент алмасу бағдарламалары бір семестрге немесе оқу жылына.',
@@ -104,23 +104,23 @@ export const translations = {
     en: 'TestDaF - Test of German as a Foreign Language (level: TDN 4)'
   },
   orhun: {
-    kk: 'Orhun - Түркі кеңесінің мүше мемлекеттері арасындағы алмасу бағдарламасы.',
-    ru: 'Orhun - Программа обмена между странами-членами Тюркского совета.',
-    en: 'Orhun - Exchange program between member states of the Turkic Council.'
+    kk: 'Orhun — Түркі университеттері одағына (Түркі мемлекеттері ұйымының елдері) кіретін университеттер арасындағы студенттер мен оқытушыларға арналған бір семестрлік алмасу бағдарламасы.',
+    ru: 'Orhun — программа обмена на один семестр для студентов и преподавателей между вузами Союза тюркских университетов (страны Организации тюркских государств).',
+    en: 'Orhun — a one-semester exchange for students and academic staff between members of the Turkic Universities Union (Organization of Turkic States countries).'
   },
   daad: {
-    kk: 'DAAD - Германияда оқуға және зерттеу жүргізуге арналған стипендиялар.',
-    ru: 'DAAD - Стипендии для обучения и научных исследований в Германии.',
-    en: 'DAAD - Scholarships for study and research in Germany.'
+    kk: 'DAAD — Германияда оқуға және зерттеу жүргізуге арналған стипендиялар.',
+    ru: 'DAAD — Стипендии для обучения и научных исследований в Германии.',
+    en: 'DAAD — Scholarships for study and research in Germany.'
   },
   ugrad: {
-    kk: 'Global UGRAD - АҚШ-та бір семестр оқуға арналған көшбасшылық бағдарлама.',
-    ru: 'Global UGRAD - Лидерская программа для обучения в США в течение одного семестра.',
-    en: 'Global UGRAD - Leadership program for one semester of study in the USA.'
+    kk: 'Global UGRAD — АҚШ-та бір семестр оқуға арналған көшбасшылық бағдарлама.',
+    ru: 'Global UGRAD — Лидерская программа для обучения в США в течение одного семестра.',
+    en: 'Global UGRAD — Leadership program for one semester of study in the USA.'
   },
   staffMobility: {
-    kk: 'Ғылыми тағылымдамалар («500 ғалым») және қызметтік іссапарлар.',
-    ru: 'Научные стажировки («500 ученых») и служебные командировки ППС.',
-    en: 'Scientific internships ("500 scientists") and staff business trips.'
+    kk: '«500 ғалым» бағдарламасы бойынша шетелдегі ғылыми тағылымдамалар (операторы — Халықаралық бағдарламалар орталығы) және қызметтік іссапарлар.',
+    ru: 'Научные стажировки за рубежом по программе «500 ученых» (оператор — Центр международных программ) и служебные командировки ППС.',
+    en: 'Research internships abroad under the "500 Scientists" programme (run by the Center for International Programs) and staff business trips.'
   }
 };

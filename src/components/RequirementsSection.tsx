@@ -19,7 +19,7 @@ export default function RequirementsSection({ language }: { language: Language }
       title: { ru: 'Требования к студенту', kk: 'Студентке қойылатын талаптар', en: 'Student Requirements' },
       list: [
         { ru: 'GPA не ниже 3.0 (или B)', kk: 'GPA 3.0 төмен емес (немесе B)', en: 'GPA not lower than 3.0' },
-        { ru: 'Уровень языка B2 (IELTS 5.5+ / TOEFL 46+)', kk: 'Тіл деңгейі B2 (IELTS 5.5+)', en: 'Language level B2 (IELTS 5.5+)' },
+        { ru: 'Уровень языка B2 (IELTS 5.5+ / TOEFL iBT 72+)', kk: 'Тіл деңгейі B2 (IELTS 5.5+ / TOEFL iBT 72+)', en: 'Language level B2 (IELTS 5.5+ / TOEFL iBT 72+)' },
         { ru: 'Отсутствие академических задолженностей', kk: 'Академиялық қарыздардың болмауы', en: 'No academic debts' },
         { ru: 'Отсутствие дисциплинарных взысканий', kk: 'Тәртіптік жазалардың болмауы', en: 'No disciplinary records' },
         { ru: 'Обучение на 2-3 курсе (Бакалавриат)', kk: '2-3 курс студенті (Бакалавриат)', en: '2nd-3rd year student (Bachelor)' }

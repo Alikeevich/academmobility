@@ -97,7 +97,7 @@ export default function MockTestSection() {
       const genAI = new GoogleGenerativeAI(apiKey);
       const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
       
-      const prompt = `ACT AS AN OFFICIAL IELTS EXAMINER. Evaluate this Essay: "${writingText}". Give HTML output with Official Band Score and feedback. Do not use emoji.`;
+      const prompt = `ACT AS AN OFFICIAL IELTS EXAMINER. Evaluate this Essay: "${writingText}". Give HTML output with an estimated band score and feedback. Do not use emoji.`;
       
       const result = await model.generateContent(prompt);
       setAiFeedback(stripEmoji(result.response.text()));
@@ -220,11 +220,12 @@ export default function MockTestSection() {
             {/* Writing Result */}
             {writingText.length > 0 && (
               <div className="bg-yellow-50 p-8 rounded shadow-inner border border-yellow-100">
-                <h3 className="font-bold text-lg text-yellow-800 mb-4">Writing Assessment</h3>
+                <h3 className="font-bold text-lg text-yellow-800 mb-1">Writing Assessment</h3>
+                <p className="text-xs text-yellow-700 mb-4">AI estimate for practice only. This is not an official IELTS result.</p>
                 {isGrading && (
                   <div className="text-center py-4">
                     <Loader2 className="animate-spin inline mr-2 text-yellow-600"/> 
-                    <span className="font-bold text-yellow-800">Calculating Official Band Score...</span>
+                    <span className="font-bold text-yellow-800">Estimating band score...</span>
                   </div>
                 )}
                 {!isGrading && aiFeedback && (
