@@ -11,6 +11,7 @@ import ChatWidget from './components/ChatWidget';
 import InternationalizationPage from './components/InternationalizationPage';
 import QuickAccess from './components/QuickAccess';
 import RequirementsSection from './components/RequirementsSection';
+import FeedbackSection from './components/FeedbackSection';
 
 function App() {
   const [language, setLanguage] = useState<Language>('ru');
@@ -37,6 +38,7 @@ function App() {
         
         {/* ВОТ ЗДЕСЬ БЫЛА ОШИБКА. ТЕПЕРЬ ЯЗЫК ПЕРЕДАЕТСЯ: */}
         <PsychologySection language={language} />
+        <FeedbackSection language={language} />
       </main>
 
       <Footer />

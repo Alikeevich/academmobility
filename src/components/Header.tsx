@@ -64,6 +64,9 @@ export default function Header({ currentLanguage, onLanguageChange }: HeaderProp
             <a href="#psychology" className="hover:text-uni-primary transition uppercase tracking-wide">
               Психология
             </a>
+            <a href="#feedback" className="hover:text-uni-primary transition uppercase tracking-wide">
+              Отзывы
+            </a>
             <LanguageSwitcher currentLanguage={currentLanguage} onLanguageChange={onLanguageChange} />
           </nav>
 
@@ -90,6 +93,9 @@ export default function Header({ currentLanguage, onLanguageChange }: HeaderProp
             </a>
             <a href="#psychology" onClick={handleLinkClick} className="text-gray-900 font-medium py-2 border-b border-gray-50">
               Психология
+            </a>
+            <a href="#feedback" onClick={handleLinkClick} className="text-gray-900 font-medium py-2 border-b border-gray-50">
+              Отзывы
             </a>
             
             <div className="pt-2 flex justify-between items-center">
